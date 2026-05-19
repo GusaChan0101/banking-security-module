@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.secured.controller.LoginController"
+        prefWidth="500" prefHeight="430"
+        style="-fx-background-color: #1a237e;">
+
+    <VBox alignment="CENTER" spacing="18"
+          AnchorPane.topAnchor="35" AnchorPane.bottomAnchor="35"
+          AnchorPane.leftAnchor="70" AnchorPane.rightAnchor="70">
+
+        <Label text="SECURED BANKING"
+               style="-fx-font-size: 28px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Label text="Modulo de Seguranca Bancaria"
+               style="-fx-font-size: 13px; -fx-text-fill: #90caf9;"/>
+
+        <!-- Card de login -->
+        <VBox spacing="14"
+              style="-fx-background-color: white; -fx-padding: 28; -fx-background-radius: 10;">
+            <padding><Insets top="4" bottom="4"/></padding>
+
+            <Label text="AUTENTICACAO"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a237e;"/>
+
+            <VBox spacing="4">
+                <Label text="Usuario" style="-fx-text-fill: #666; -fx-font-size: 12px;"/>
+                <TextField fx:id="usernameField"
+                           promptText="Digite seu usuario"
+                           style="-fx-border-color: #ccc; -fx-border-radius: 4; -fx-padding: 8; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Senha" style="-fx-text-fill: #666; -fx-font-size: 12px;"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="Digite sua senha"
+                               style="-fx-border-color: #ccc; -fx-border-radius: 4; -fx-padding: 8; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <Label fx:id="errorLabel"
+                   text=""
+                   wrapText="true"
+                   style="-fx-text-fill: #c62828; -fx-font-size: 11px;"
+                   visible="false"/>
+
+            <Button fx:id="loginButton"
+                    text="ENTRAR"
+                    maxWidth="Infinity"
+                    onAction="#handleLogin"
+                    style="-fx-background-color: #1a237e; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-padding: 11; -fx-background-radius: 5;
+                           -fx-cursor: hand; -fx-font-size: 13px;"/>
+        </VBox>
+
+        <Label text="Conexao criptografada com AES-256-GCM"
+               style="-fx-text-fill: #90caf9; -fx-font-size: 11px;"/>
+    </VBox>
+
+</AnchorPane>
