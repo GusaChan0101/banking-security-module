@@ -78,9 +78,11 @@ Tests cover `CryptoService` (encrypt/decrypt roundtrip, IV uniqueness, BCrypt) a
 
 ## Security notes
 
-- BCrypt silently truncates passwords beyond 72 bytes — inputs exceeding this limit are rejected at the service layer
+- BCrypt silently truncates passwords beyond 72 **bytes** — the limit is checked in UTF-8 bytes (not `String.length()`), so multibyte passwords are never truncated unnoticed
+- Login against a non-existent user still runs a throwaway BCrypt hash, so response time is identical with or without the user — this defeats username enumeration by timing analysis
 - Each `encrypt()` call generates a fresh 96-bit IV, so identical plaintexts produce different ciphertexts
-- The master AES key (`~/.secured/master.key`) is generated on first run and never stored in the database or committed to version control
+- The master AES key (`~/.secured/master.key`) is generated on first run and never stored in the database or committed to version control. On POSIX systems the key file is `chmod 600` and its folder `700` (owner-only); its length is validated on load
+- A Maven Wrapper (`./mvnw`) is included, so the project builds without a system-wide Maven install
 
 ---
 
@@ -160,6 +162,8 @@ Os testes cobrem `CryptoService` (roundtrip de criptografia, unicidade do IV, BC
 
 ## Notas de segurança
 
-- BCrypt processa silenciosamente apenas os primeiros 72 bytes de uma senha — entradas que excedem esse limite são rejeitadas na camada de serviço
+- O BCrypt trunca silenciosamente senhas acima de 72 **bytes** — o limite é verificado em bytes UTF-8 (não em `String.length()`), então senhas com caracteres multibyte nunca são truncadas sem aviso
+- Login com usuário inexistente ainda executa um hash BCrypt descartável, deixando o tempo de resposta idêntico com ou sem usuário — isso frustra a enumeração de contas por análise de tempo
 - Cada chamada a `encrypt()` gera um IV de 96 bits aleatório, garantindo que textos idênticos produzam cifras diferentes
-- A chave AES mestra (`~/.secured/master.key`) é gerada na primeira execução e nunca é armazenada no banco ou commitada no repositório
+- A chave AES mestra (`~/.secured/master.key`) é gerada na primeira execução e nunca é armazenada no banco ou commitada no repositório. Em sistemas POSIX o arquivo recebe `chmod 600` e a pasta `700` (apenas o dono); o tamanho da chave é validado ao carregar
+- Um Maven Wrapper (`./mvnw`) está incluído, então o projeto compila sem precisar de um Maven instalado globalmente
