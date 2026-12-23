@@ -167,3 +167,7 @@ Os testes cobrem `CryptoService` (roundtrip de criptografia, unicidade do IV, BC
 - Cada chamada a `encrypt()` gera um IV de 96 bits aleatório, garantindo que textos idênticos produzam cifras diferentes
 - A chave AES mestra (`~/.secured/master.key`) é gerada na primeira execução e nunca é armazenada no banco ou commitada no repositório. Em sistemas POSIX o arquivo recebe `chmod 600` e a pasta `700` (apenas o dono); o tamanho da chave é validado ao carregar
 - Um Maven Wrapper (`./mvnw`) está incluído, então o projeto compila sem precisar de um Maven instalado globalmente
+
+## Licenca
+
+MIT. Veja [LICENSE](LICENSE).
